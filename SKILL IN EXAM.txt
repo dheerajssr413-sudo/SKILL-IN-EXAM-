@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shipment Management</title>
+</head>
+
+<body>
+
+<h2>Add Shipment (POST)</h2>
+
+<form id="addForm">
+Shipment ID: <input type="number" id="sid"><br><br>
+Name: <input type="text" id="name"><br><br>
+Date: <input type="date" id="date"><br><br>
+Status: <input type="text" id="status"><br><br>
+
+<button type="button" onclick="addShipment()">Add Shipment</button>
+</form>
+
+<hr>
+
+<h2>Update Shipment (PUT)</h2>
+
+<form id="updateForm">
+Shipment ID: <input type="number" id="usid"><br><br>
+Name: <input type="text" id="uname"><br><br>
+Date: <input type="date" id="udate"><br><br>
+Status: <input type="text" id="ustatus"><br><br>
+
+<button type="button" onclick="updateShipment()">Update Shipment</button>
+</form>
+
+<script>
+
+function addShipment()
+{
+let shipment={
+shipmentId: document.getElementById("sid").value,
+name: document.getElementById("name").value,
+date: document.getElementById("date").value,
+status: document.getElementById("status").value
+};
+
+fetch("http://localhost:8080/addshipment",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(shipment)
+})
+.then(response=>response.text())
+.then(data=>alert(data));
+}
+
+
+function updateShipment()
+{
+let shipment={
+shipmentId: document.getElementById("usid").value,
+name: document.getElementById("uname").value,
+date: document.getElementById("udate").value,
+status: document.getElementById("ustatus").value
+};
+
+fetch("http://localhost:8080/updateshipment",{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(shipment)
+})
+.then(response=>response.text())
+.then(data=>alert(data));
+}
+
+</script>
+
+</body>
+</html>
